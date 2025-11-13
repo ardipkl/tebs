@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Ardhitya Afif Pangestu</title>
+  <style>
+    /* ====== RESET & FONTS ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0a0a0a 0%, #000 100%);
+      color: #e5e5e5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* ====== PROFILE CARD ====== */
+    .profile-card {
+      background: linear-gradient(145deg, #111, #1b1b1b);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8),
+                  inset 0 0 10px rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: scale(1.02);
+    }
+
+    .profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid #444;
+      margin-bottom: 1.5rem;
+      object-fit: cover;
+      background: #222;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #fff;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      color: #999;
+      margin-top: 0.4rem;
+      font-weight: 400;
+    }
+
+    p {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    /* ====== BUTTON GRID ====== */
+    .button-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #222, #333);
+      color: #e5e5e5;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 1px solid #333;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #5b21b6, #312e81);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px #5b21b6;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .btn { font-size: 0.9rem; padding: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card">
+    <!-- Gambar Profil -->
+    <img src="https://via.placeholder.com/140" alt="Foto Ardhitya Afif Pangestu" class="profile-img">
+
+    <!-- Nama dan Jabatan -->
+    <h1>Ardhitya Afif Pangestu</h1>
+    <h2>Eksekutif & EO Manager - PT XYZ</h2>
+
+    <!-- Deskripsi -->
+    <p>Seorang profesional dengan semangat eksplorasi tinggi dan ketertarikan dalam dunia perjalanan serta pengembangan diri. Hobi utama saya adalah berkelana, menemukan pengalaman baru, dan membangun relasi bermakna di setiap langkah.</p>
+
+    <!-- 7 Tombol Interaktif -->
+    <div class="button-group">
+      <a href="#" class="btn">chatgpt</a>
+      <a href="#" class="btn">gemini</a>
+      <a href="#" class="btn">blackbox</a>
+      <a href="#" class="btn">deepseek</a>
+      <a href="#" class="btn">metaai</a>
+      <a href="#" class="btn">you</a>
+      <a href="#" class="btn">chatzai</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Ardhitya Afif Pangestu | Dibuat dengan gaya Darkness
+  </footer>
+</body>
+</html>

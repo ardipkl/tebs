@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universitas Modern - Beranda</title>
+  <meta name="description" content="Situs resmi universitas modern dengan program studi unggulan, berita terbaru, dan kolaborasi industri." />
+  <meta property="og:title" content="Universitas Modern - Beranda" />
+  <meta property="og:description" content="Situs resmi universitas modern dengan program studi unggulan, berita terbaru, dan kolaborasi industri." />
+  <meta property="og:image" content="/assets/placeholder-og.jpg" />
+  <!-- TODO: Ganti og:image dengan aset sendiri -->
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: #fff;
+      color: #1e293b;
+      z-index: 1000;
+      transition: left 0.2s;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 8px #0002;
+      outline: 2px solid #6366f1;
+    }
+    header, nav, main, footer, section {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    header {
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1rem;
+    }
+    .header-social a {
+      margin-left: 0.75rem;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50%;
+      padding: 0.25rem;
+      transition: background 0.2s;
+    }
+    .header-social a:focus-visible {
+      outline: 2px solid #fff;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      box-shadow: 0 2px 8px #0001;
+      z-index: 50;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+    }
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #2563eb;
+      text-decoration: none;
+      border-radius: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: #334155;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      background: #f1f5f9;
+      color: #2563eb;
+      outline: 2px solid #2563eb;
+    }
+    @media (max-width: 900px) {
+      .nav-links { flex-wrap: wrap; gap: 0.25rem; }
+      .nav-links a { font-size: 0.95rem; padding: 0.4rem 0.6rem; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+    }
+    /* Hero */
+    #hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #ede9fe 100%);
+      padding: 4rem 1rem 2rem 1rem;
+      text-align: center;
+    }
+    #hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #1e293b;
+    }
+    #hero p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 2rem;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.9rem 2.5rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 16px #6366f133;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    .cta-btn:hover, .cta-btn:focus-visible {
+      transform: scale(1.05);
+      outline: 2px solid #2563eb;
+    }
+    .hero-img {
+      margin: 2.5rem auto 0 auto;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 16px #6366f133;
+      width: 100%;
+      max-width: 600px;
+      height: 220px;
+      object-fit: cover;
+      background: #e0e7ef;
+    }
+    /* Section Headings */
+    section h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 2rem;
+      color: #1e293b;
+      text-align: center;
+    }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      padding: 0.7rem 2rem;
+      border-radius: 1.2rem 1.2rem 0 0;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+      color: #fff;
+    }
+    .tab-btn:focus-visible {
+      outline: 2px solid #2563eb;
+    }
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .program-card {
+      background: #fff;
+      border-radius: 1.2rem;
+      box-shadow: 0 2px 8px #0001;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-weight: 500;
+      color: #334155;
+    }
+    /* Carousel */
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.5rem;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 1rem;
+    }
+    .carousel-card {
+      min-width: 280px;
+      max-width: 320px;
+      background: #fff;
+      border-radius: 1.2rem;
+      box-shadow: 0 2px 8px #0001;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+    .carousel-card img {
+      border-radius: 1.2rem 1.2rem 0 0;
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: #e0e7ef;
+    }
+    .carousel-card .card-body {
+      padding: 1rem;
+    }
+    .carousel-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e293b;
+    }
+    .carousel-card a {
+      color: #2563eb;
+      text-decoration: underline;
+      font-size: 0.98rem;
+    }
+    /* Partners Grid */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .partners-grid img {
+      height: 60px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+      background: #f1f5f9;
+      border-radius: 0.7rem;
+      padding: 0.5rem;
+    }
+    /* Social & Podcast */
+    .socmed-podcast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .socmed-podcast { grid-template-columns: 1fr; }
+    }
+    .socmed-icons a {
+      display: inline-block;
+      margin-right: 1rem;
+      background: linear-gradient(90deg, #f43f5e 0%, #f59e42 100%);
+      color: #fff;
+      padding: 0.7rem;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+    }
+    .socmed-icons a:focus-visible {
+      outline: 2px solid #f43f5e;
+    }
+    .podcast-box {
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 1.2rem;
+      padding: 2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .podcast-box svg {
+      margin-right: 1.2rem;
+      flex-shrink: 0;
+    }
+    /* About */
+    #tentang {
+      background: linear-gradient(135deg, #eff6ff 0%, #ede9fe 100%);
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    #tentang p {
+      font-size: 1.1rem;
+      color: #334155;
+      margin-bottom: 0.7rem;
+    }
+    /* Kalender Akademik */
+    #kalender {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 2rem 1rem;
+      font-size: 1rem;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-nav a {
+      color: #fff;
+      text-decoration: underline;
+      border-radius: 0.5rem;
+      padding: 0.2rem 0.5rem;
+    }
+    .footer-nav a:focus-visible {
+      outline: 2px solid #fff;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      #hero h1 { font-size: 1.3rem; }
+      .carousel-card { min-width: 220px; }
+      .partners-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-container { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <!-- Top Bar -->
+  <header>
+    <div class="header-container">
+      <span>ISTN Kampus Kolaborasi: ISTN x Industri</span>
+      <nav class="header-social" aria-label="Sosial Media">
+        <a href="#" aria-label="Instagram">
+          <!-- Instagram SVG -->
+          <svg width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="white" stroke-width="2" fill="none"/><circle cx="10" cy="10" r="5" fill="white"/><circle cx="15" cy="5" r="1" fill="#fff"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="3" y="6" width="14" height="8" rx="2" fill="white"/><polygon points="9,8 13,10 9,12" fill="#7c3aed"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" fill="white"/><rect x="6" y="8" width="2" height="5" fill="#2563eb"/><rect x="12" y="8" width="2" height="5" fill="#2563eb"/><circle cx="7" cy="6" r="1" fill="#2563eb"/><rect x="10" y="10" width="2" height="3" fill="#2563eb"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">Universitas Modern</a>
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#program">Program Studi</a></li>
+        <li><a href="#beasiswa">Beasiswa</a></li>
+        <li><a href="#karir">Karir</a></li>
+        <li><a href="#daftar">Daftar</a></li>
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#alumni">Alumni</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#kolaborasi">Kolaborasi Strategis</a></li>
+        <li><a href="#tdc">TDC</a></li>
+        <li><a href="#kemahasiswaan">Kemahasiswaan</a></li>
+        <li><a href="#laporan">Laporan Tahunan</a></li>
+        <li><a href="#aplikasi">Aplikasi Internal</a></li>
+        <li><a href="#kalender">Kalender Akademik</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section id="hero">
+      <h1>Selamat Datang di Universitas Modern</h1>
+      <p>Kampus kolaborasi, inovasi, dan teknologi masa depan.</p>
+      <a href="#daftar" class="cta-btn" aria-label="Daftar Sekarang">Daftar Sekarang</a>
+      <img src="/assets/placeholder-hero.jpg" alt="Ilustrasi kampus modern" loading="lazy" class="hero-img" />
+      <!-- TODO: Ganti gambar hero -->
+    </section>
+    <!-- Program Studi -->
+    <section id="program">
+      <h2>Program Studi</h2>
+      <div class="tabs" role="tablist" aria-label="Kategori Program Studi">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-s1" id="tab-s1">S1</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-s2" id="tab-s2">S2</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-profesi" id="tab-profesi">Profesi</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rpl" id="tab-rpl">RPL</button>
+      </div>
+      <div id="panel-s1" role="tabpanel" aria-labelledby="tab-s1" class="program-grid">
+        <div class="program-card">Teknik Sipil</div>
+        <div class="program-card">Teknik Mesin</div>
+        <div class="program-card">Teknik Elektro</div>
+        <div class="program-card">Teknik Kimia</div>
+        <div class="program-card">Teknik Informatika</div>
+        <div class="program-card">Teknik Industri</div>
+      </div>
+      <!-- TODO: Tambahkan JS untuk tab interaktif -->
+    </section>
+    <!-- Berita & Sorotan -->
+    <section id="berita" style="background: linear-gradient(135deg, #eff6ff 0%, #ede9fe 100%); padding: 3rem 1rem;">
+      <h2>Berita & Sorotan</h2>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Berita Terbaru" tabindex="0">
+        <div class="carousel-card">
+          <img src="/assets/placeholder-news1.jpg" alt="Rektor ISTN Lakukan Kunjungan ke ITB…" loading="lazy" />
+          <div class="card-body">
+            <h3>Rektor ISTN Lakukan Kunjungan ke ITB…</h3>
+            <a href="#">Baca Selengkapnya</a>
+          </div>
+        </div>
+        <div class="carousel-card">
+          <img src="/assets/placeholder-news2.jpg" alt="ISTN Dorong Kedaulatan Digital Kesehatan…" loading="lazy" />
+          <div class="card-body">
+            <h3>ISTN Dorong Kedaulatan Digital Kesehatan…</h3>
+            <a href="#">Baca Selengkapnya</a>
+          </div>
+        </div>
+        <div class="carousel-card">
+          <img src="/assets/placeholder-news3.jpg" alt="ISTN Buka Peluang Magang di Jepang…" loading="lazy" />
+          <div class="card-body">
+            <h3>ISTN Buka Peluang Magang di Jepang…</h3>
+            <a href="#">Baca Selengkapnya</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Kolaborasi Strategis -->
+    <section id="kolaborasi">
+      <h2>Kolaborasi Strategis</h2>
+      <div class="partners-grid">
+        <img src="/assets/placeholder-logo1.svg" alt="Partner 1" loading="lazy" />
+        <img src="/assets/placeholder-logo2.svg" alt="Partner 2" loading="lazy" />
+        <img src="/assets/placeholder-logo3.svg" alt="Partner 3" loading="lazy" />
+        <img src="/assets/placeholder-logo4.svg" alt="Partner 4" loading="lazy" />
+        <!-- TODO: Ganti logo partner -->
+      </div>
+    </section>
+    <!-- Alumni -->
+    <section id="alumni" style="background: linear-gradient(135deg, #eff6ff 0%, #ede9fe 100%); padding: 3rem 1rem;">
+      <h2>Alumni Berprestasi</h2>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Alumni Highlights" tabindex="0">
+        <div class="carousel-card">
+          <img src="/assets/placeholder-alumni1.jpg" alt="Dr. Ir. Afrianyah Noor" loading="lazy" />
+          <div class="card-body">
+            <h3>Dr. Ir. Afrianyah Noor</h3>
+            <p>Alumni Berprestasi</p>
+          </div>
+        </div>
+        <!-- Tambahkan alumni lain jika perlu -->
+      </div>
+    </section>
+    <!-- Sosial Media & Podcast -->
+    <section id="sosmed">
+      <div class="socmed-podcast">
+        <div>
+          <h2>Ikuti Kami di Media Sosial</h2>
+          <div class="socmed-icons">
+            <a href="#" aria-label="Instagram">
+              <svg width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="6" fill="white"/><circle cx="18" cy="6" r="1.5" fill="#fff"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="4" y="8" width="16" height="8" rx="2" fill="white"/><polygon points="11,10 16,12 11,14" fill="#7c3aed"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="white"/><rect x="7" y="10" width="2" height="6" fill="#2563eb"/><rect x="15" y="10" width="2" height="6" fill="#2563eb"/><circle cx="8" cy="8" r="1.2" fill="#2563eb"/><rect x="12" y="12" width="2" height="4" fill="#2563eb"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h2>Podcast & Radio Kampus</h2>
+          <div class="podcast-box">
+            <svg width="40" height="40" fill="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="white" stroke-width="2" fill="none"/><rect x="16" y="12" width="8" height="16" rx="4" fill="white"/></svg>
+            <div>
+              <p style="font-weight:600;">Dengarkan inspirasi dan cerita alumni di Podcast Kampus!</p>
+              <a href="#" style="color:#fff;text-decoration:underline;">Dengarkan Sekarang</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Tentang Kami -->
+    <section id="tentang">
+      <h2>Tentang Kami</h2>
+      <p><strong>Visi:</strong> Menjadi perguruan tinggi unggul di bidang sains dan teknologi.</p>
+      <p><strong>Misi:</strong> Menyelenggarakan pendidikan, penelitian, dan pengabdian masyarakat yang inovatif.</p>
+      <p><strong>Alamat:</strong> Jl. Moh. Kahfi II, Jagakarsa, Jakarta Selatan, Indonesia</p>
+    </section>
+    <!-- Kalender Akademik -->
+    <section id="kalender">
+      <h2>Kalender Akademik</h2>
+      <p>Lihat jadwal akademik terbaru dan rencanakan studi Anda dengan baik.</p>
+      <a href="#" class="cta-btn" aria-label="Lihat Kalender Akademik">Lihat Kalender</a>
+      <!-- TODO: Ganti link kalender -->
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <span style="font-weight:bold;font-size:1.1rem;">Universitas Modern</span> &copy; 2025
+      </div>
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#beranda">Beranda</a>
+        <a href="#program">Program Studi</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#alumni">Alumni</a>
+      </nav>
+      <!-- README: Semua gambar adalah placeholder. Ganti dengan aset Anda sendiri. -->
+    </div>
+  </footer>
+</body>
+</html>

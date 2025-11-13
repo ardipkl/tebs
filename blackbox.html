@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTN - Institut Sains dan Teknologi Nasional</title>
+  <!-- Open Graph and SEO Meta (TODO: Customize) -->
+  <meta property="og:title" content="ISTN - Institut Sains dan Teknologi Nasional">
+  <meta property="og:description" content="Kampus Kolaborasi untuk Inovasi Digital">
+  <meta property="og:image" content="/assets/placeholder-og.jpg">
+  <meta name="description" content="Selamat datang di ISTN, institut terdepan dalam sains dan teknologi.">
+  <!-- TailwindCSS CDN for utility classes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS for additional styles, animations, and accessibility -->
+  <style>
+    /* Custom styles to enhance Tailwind */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Prefers-reduced-motion support */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    /* Custom focus rings for accessibility */
+    .focus-ring:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+    /* Carousel transitions */
+    .carousel-slide {
+      transition: transform 0.5s ease-in-out;
+    }
+    /* Sticky header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    /* Gradient backgrounds */
+    .gradient-bg {
+      background: linear-gradient(to right, #3b82f6, #8b5cf6);
+    }
+    /* Rounded corners */
+    .rounded-custom {
+      border-radius: 1rem;
+    }
+    /* Shadows */
+    .shadow-custom {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    /* Responsive typography */
+    h1 { font-size: clamp(2rem, 5vw, 4rem); }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+    p { font-size: clamp(1rem, 2vw, 1.125rem); }
+    /* Color contrast ensured (e.g., blue on white has 4.5:1 ratio) */
+    /* TODO: Replace placeholder images with actual assets. Do not use copyrighted images from ISTN. */
+    /* TODO: Update links and data in the HTML below. */
+    /* TODO: For internationalization, use i18n libraries in a real app. */
+    /* TODO: Test for WCAG 2.2 AA compliance. */
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <!-- Skip to Content Link -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 bg-blue-600 text-white px-4 py-2 z-50">Lewati ke Konten Utama</a>
+
+  <!-- Top Bar -->
+  <div class="bg-blue-600 text-white py-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-sm">Pendaftaran Mahasiswa Baru Dibuka - Daftar Sekarang!</p>
+    </div>
+  </div>
+
+  <!-- Header/Navbar -->
+  <header class="bg-white shadow-sm sticky-header" role="banner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between py-4" role="navigation" aria-label="Main navigation">
+        <div class="flex items-center">
+          <img src="/assets/placeholder-logo.jpg" alt="ISTN Logo" class="h-10 w-auto" loading="lazy">
+          <span class="ml-2 text-xl font-bold text-gray-900">ISTN</span>
+        </div>
+        <ul class="hidden md:flex space-x-8">
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Beranda</a></li>
+          <li><a href="#programs" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Program Studi</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Beasiswa</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Karir</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Daftar</a></li>
+          <li><a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Tentang Kami</a></li>
+          <li><a href="#alumni" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Alumni</a></li>
+          <li><a href="#news" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Berita</a></li>
+          <li><a href="#partners" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Kolaborasi Strategis</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">TDC</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Kemahasiswaan</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Laporan Tahunan</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Aplikasi Internal</a></li>
+          <li><a href="#calendar" class="text-gray-700 hover:text-blue-600 transition-colors focus-ring">Kalender Akademik</a></li>
+        </ul>
+        <!-- Mobile Menu Button (Simplified - TODO: Implement full mobile menu with JS) -->
+        <button class="md:hidden focus-ring" aria-label="Toggle menu" onclick="toggleMobileMenu()">Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" role="main">
+    <!-- Hero -->
+    <section class="gradient-bg text-white py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-bold">Selamat Datang di ISTN</h1>
+        <p class="mt-6">Institut Sains dan Teknologi Nasional - Kampus Kolaborasi untuk Inovasi Digital</p>
+        <a href="#" class="mt-8 inline-block bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 focus-ring">Daftar Sekarang</a>
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjNGNEY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5Q0E0QUYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5IZXJvIEltYWdlPC90ZXh0Pjwvc3ZnPg==" alt="Hero Image" class="mt-12 w-full max-w-md mx-auto rounded-custom" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section id="programs" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Program Studi</h2>
+        </div>
+        <!-- Tab Group (Simplified - TODO: Add JS for interactivity) -->
+        <div class="border-b border-gray-200 mb-8">
+          <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+            <button onclick="setActiveTab('s1')" class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-blue-500 text-blue-600 focus-ring">S1</button>
+            <button onclick="setActiveTab('s2')" class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 focus-ring">S2</button>
+            <button onclick="setActiveTab('profesi')" class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 focus-ring">Profesi</button>
+            <button onclick="setActiveTab('rpl')" class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 focus-ring">RPL</button>
+          </nav>
+        </div>
+        <!-- S1 Content (Default Active) -->
+        <div id="s1-content" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-custom shadow-custom overflow-hidden">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-900">Teknik Informatika</h3>
+              <p class="mt-2 text-gray-600">Program studi yang fokus pada pengembangan perangkat lunak dan sistem informasi.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-custom shadow-custom overflow-hidden">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-900">Sistem Informasi</h3>
+              <p class="mt-2 text-gray-600">Belajar tentang manajemen data dan teknologi informasi.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Other Tabs Hidden by Default - TODO: Implement JS to show/hide -->
+        <div id="s2-content" class="hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-custom shadow-custom overflow-hidden">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-900">Magister Teknik Informatika</h3>
+              <p class="mt-2 text-gray-600">Pendidikan lanjutan untuk spesialisasi dalam bidang TI.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Similar for profesi and rpl -->
+      </div>
+    </section>
+
+    <!-- News/Highlights -->
+    <section id="news" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Berita & Sorotan</h2>
+        </div>
+        <!-- Carousel (Simplified - TODO: Add JS for auto/manual controls) -->
+        <div class="relative overflow-hidden rounded-custom">
+          <div class="flex carousel-slide">
+            <div class="w-full flex-shrink-0">
+              <img src="/assets/placeholder-news1.jpg" alt="Rektor ISTN Lakukan Kunjungan ke ITB" loading="lazy" class="w-full h-64 object-cover">
+              <div class="p-4">
+                <h3 class="text-lg font-semibold">Rektor ISTN Lakukan Kunjungan ke ITB</h3>
+                <p class="text-gray-600">Kunjungan untuk memperkuat kolaborasi akademik.</p>
+              </div>
+            </div>
+            <div class="w-full flex-shrink-0">
+              <img src="/assets/placeholder-news2.jpg" alt="ISTN Dorong Kedaulatan Digital Kesehatan" loading="lazy" class="w-full h-64 object-cover">
+              <div class="p-4">
+                <h3 class="text-lg font-semibold">ISTN Dorong Kedaulatan Digital Kesehatan</h3>
+                <p class="text-gray-600">Inisiatif untuk inovasi di bidang kesehatan digital.</p>
+              </div>
+            </div>
+            <div class="w-full flex-shrink-0">
+              <img src="/assets/placeholder-news3.jpg" alt="ISTN Buka Peluang Magang di Jepang" loading="lazy" class="w-full h-64 object-cover">
+              <div class="p-4">
+                <h3 class="text-lg font-semibold">ISTN Buka Peluang Magang di Jepang</h3>
+                <p class="text-gray-600">Kesempatan magang internasional untuk mahasiswa.</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+            <button onclick="goToSlide(0)" class="w-3 h-3 rounded-full bg-white focus-ring" aria-label="Go to slide 1"></button>
+            <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-white/50 focus-ring" aria-label="Go to slide 2"></button>
+            <button onclick="goToSlide(2)" class="w-3 h-3 rounded-full bg-white/50 focus-ring" aria-label="Go to slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners/Collaboration -->
+    <section id="partners" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">ISTN Kampus Kolaborasi: ISTN x Industri</h2>
+        </div>
+        <div class="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-4">
+          <div class="col-span-1 flex justify-center">
+            <img src="/assets/placeholder-logo1.jpg" alt="Partner 1" loading="lazy" class="h-12">
+          </div>
+          <div class="col-span-1 flex justify-center">
+            <img src="/assets/placeholder-logo2.jpg" alt="Partner 2" loading="lazy" class="h-12">
+          </div>
+          <div class="col-span-1 flex justify-center">
+            <img src="/assets/placeholder-logo3.jpg" alt="Partner 3" loading="lazy" class="h-12">
+          </div>
+          <div class="col-span-1 flex justify-center">
+            <img src="/assets/placeholder-logo4.jpg" alt="Partner 4" loading="lazy" class="h-12">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alumni Highlights -->
+    <section id="alumni" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Sorotan Alumni</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-custom shadow-custom overflow-hidden">
+            <img src="/assets/placeholder-alumni1.jpg" alt="Dr. Ir. Afrianyah Noor" loading="lazy" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-900">Dr. Ir. Afrianyah Noor</h3>
+              <p class="mt-2 text-gray-600">Alumni terkemuka di bidang teknologi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Media Sosial</h2>
+        </div>
+        <div class="flex justify-center space-x-8">
+          <a href="#" class="text-gray-600 hover:text-blue-600 focus-ring">Facebook</a>
+          <a href="#" class="text-gray-600 hover:text-blue-600 focus-ring">Twitter</a>
+          <a href="#" class="text-gray-600 hover:text-blue-600 focus-ring">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Podcast/Radio Teaser -->
+    <section class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Podcast ISTN</h2>
+        <p class="mt-4 text-lg text-gray-600

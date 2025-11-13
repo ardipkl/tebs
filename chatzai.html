@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institut Sains dan Teknologi Nasional (ISTN)</title>
+    <meta name="description" content="ISTN - Membentuk generasi unggul di bidang sains dan teknologi untuk Indonesia">
+    <meta property="og:title" content="Institut Sains dan Teknologi Nasional (ISTN)">
+    <meta property="og:description" content="ISTN - Membentuk generasi unggul di bidang sains dan teknologi untuk Indonesia">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://istn.ac.id">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Institut Sains dan Teknologi Nasional (ISTN)">
+    <meta name="twitter:description" content="ISTN - Membentuk generasi unggul di bidang sains dan teknologi untuk Indonesia">
+    
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background-color: #f9fafb;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+        
+        /* Skip to content link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        
+        .skip-link:focus {
+            top: 16px;
+            left: 16px;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: #111827;
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+        
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .top-bar .quick-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .top-bar a:hover {
+            color: #60a5fa;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: white;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            transition: padding 0.2s;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .navbar.scrolled .container {
+            padding: 0.5rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #1f2937;
+        }
+        
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1f2937;
+            display: none;
+        }
+        
+        @media (min-width: 640px) {
+            .logo-text {
+                display: block;
+            }
+        }
+        
+        /* Navigation */
+        .nav-menu {
+            display: none;
+        }
+        
+        @media (min-width: 1024px) {
+            .nav-menu {
+                display: flex;
+                gap: 0.25rem;
+            }
+        }
+        
+        .nav-menu a {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .nav-menu a:hover {
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            color: #374151;
+            cursor: pointer;
+        }
+        
+        @media (min-width: 1024px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        .mobile-menu.active {
+            display: block;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+        
+        .mobile-menu a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .mobile-menu a:hover {
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            color: white;
+            padding: 6rem 0;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero h1 {
+                font-size: 3.75rem;
+            }
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .hero p {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .hero-cta {
+            display: inline-block;
+            background-color: white;
+            color: #2563eb;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-size: 1.125rem;
+            transition: background-color 0.2s;
+        }
+        
+        .hero-cta:hover {
+            background-color: #f3f4f6;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 4rem 0;
+        }
+        
+        @media (min-width: 768px) {
+            .section {
+                padding: 6rem 0;
+            }
+        }
+        
+        .section-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-heading h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-heading h2 {
+                font-size: 2.25rem;
+            }
+        }
+        
+        .section-heading p {
+            font-size: 1.125rem;
+            color: #6b7280;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+        
+        /* Tab Group */
+        .tab-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 0.25rem;
+        }
+        
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            margin: 0.25rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            background-color: #f3f4f6;
+            color: #374151;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .tab-btn:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            color: white;
+        }
+        
+        /* Card */
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-0.25rem);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+        
+        .card p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+        
+        .card-link {
+            display: inline-block;
+            color: #2563eb;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .card-link:hover {
+            color: #1d4ed8;
+        }
+        
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        
+        @media (min-width: 768px) {
+            .grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 9999px;
+        }
+        
+        .badge-blue {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        /* News Card */
+        .news-card .card-image {
+            height: 12rem;
+            background-color: #e5e7eb;
+        }
+        
+        .news-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .news-date {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        /* Partners Section */
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .partner-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 8rem;
+            height: 5rem;
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            padding: 1rem;
+        }
+        
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Carousel */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            padding: 0 1rem;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            padding: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .carousel-btn:hover {
+            background-color: white;
+        }
+        
+        .carousel-btn.prev {
+            left: 1rem;
+        }
+        
+        .carousel-btn.next {
+            right: 1rem;
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+            gap: 0.5rem;
+        }
+        
+        .carousel-indicator {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .carousel-indicator.active {
+            background-color: #2563eb;
+        }
+        
+        /* Alumni Card */
+        .alumni-card {
+            max-width: 28rem;
+            margin: 0 auto;
+        }
+        
+        .alumni-card .card-image {
+            height: 16rem;
+            background-color: #e5e7eb;
+        }
+        
+        .alumni-title {
+            color: #2563eb;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .alumni-quote {
+            font-style: italic;
+            color: #6b7280;
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+        }
+        
+        /* Podcast Section */
+        .podcast-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .podcast-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 1rem;
+        }
+        
+        .podcast-info h3 {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+        
+        .podcast-speaker {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .podcast-duration {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .podcast-link {
+            color: #2563eb;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .podcast-link:hover {
+            color: #1d4ed8;
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        @media (min-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .about-vision h3, .about-mission h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        
+        .about-mission ul {
+            list-style: none;
+        }
+        
+        .about-mission li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        
+        .about-mission li svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #2563eb;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+        
+        .about-campus {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+        
+        .about-campus .card-image {
+            height: 16rem;
+            background-color: #e5e7eb;
+        }
+        
+        .about-campus h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .about-campus address {
+            font-style: normal;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-campus .map-link {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        
+        .about-campus .map-link:hover {
+            background-color: #1d4ed8;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .cta h3 {
+                font-size: 1.875rem;
+            }
+        }
+        
+        .cta p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            background-color: white;
+            color: #2563eb;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        
+        .cta-btn:hover {
+            background-color: #f3f4f6;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #111827;
+            color: white;
+        }
+        
+        .footer .container {
+            padding: 3rem 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+        
+        .footer-brand h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            margin-bottom: 1rem;
+            color: #d1d5db;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .footer-social a {
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+        
+        .footer-social a:hover {
+            color: white;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-contact h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-contact address {
+            font-style: normal;
+            color: #9ca3af;
+        }
+        
+        .footer-contact p {
+            margin-top: 0.5rem;
+            color: #9ca3af;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+        
+        /* Background Color Variations */
+        .bg-gray {
+            background-color: #f3f4f6;
+        }
+        
+        /* Text Center */
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-outline {
+            background-color: white;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+        
+        .btn-outline:hover {
+            background-color: #eff6ff;
+        }
+        
+        /* Utility Classes */
+        .mb-10 {
+            margin-bottom: 2.5rem;
+        }
+        
+        .mt-6 {
+            margin-top: 1.5rem;
+        }
+        
+        /* Focus Styles for Accessibility */
+        a:focus, button:focus {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+        
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span>+62 21 4244444</span>
+                <span>|</span>
+                <span>info@istn.ac.id</span>
+            </div>
+            <div class="quick-links">
+                <a href="#">Aplikasi Internal</a>
+                <a href="#">Kalender Akademik</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="#beranda" class="logo">
+                <div class="logo-icon">ISTN</div>
+                <span class="logo-text">Institut Sains dan Teknologi Nasional</span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="nav-menu" role="navigation" aria-label="Main navigation">
+                <a href="#beranda">Beranda</a>
+                <a href="#program-studi">Program Studi</a>
+                <a href="#beasiswa">Beasiswa</a>
+                <a href="#karir">Karir</a>
+                <a href="#daftar">Daftar</a>
+                <a href="#tentang-kami">Tentang Kami</a>
+                <a href="#alumni">Alumni</a>
+                <a href="#berita">Berita</a>
+                <a href="#kolaborasi">Kolaborasi Strategis</a>
+                <a href="#tdc">TDC</a>
+                <a href="#kemahasiswaan">Kemahasiswaan</a>
+                <a href="#laporan-tahunan">Laporan Tahunan</a>
+                <a href="#aplikasi-internal">Aplikasi Internal</a>
+                <a href="#kalender-akademik">Kalender Akademik</a>
+            </nav>
+            
+            <!-- Mobile menu button -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+            <div class="container">
+                <a href="#beranda">Beranda</a>
+                <a href="#program-studi">Program Studi</a>
+                <a href="#beasiswa">Beasiswa</a>
+                <a href="#karir">Karir</a>
+                <a href="#daftar">Daftar</a>
+                <a href="#tentang-kami">Tentang Kami</a>
+                <a href="#alumni">Alumni</a>
+                <a href="#berita">Berita</a>
+                <a href="#kolaborasi">Kolaborasi Strategis</a>
+                <a href="#tdc">TDC</a>
+                <a href="#kemahasiswaan">Kemahasiswaan</a>
+                <a href="#laporan-tahunan">Laporan Tahunan</a>
+                <a href="#aplikasi-internal">Aplikasi Internal</a>
+                <a href="#kalender-akademik">Kalender Akademik</a>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="beranda" class="hero" aria-labelledby="hero-heading">
+            <div class="container">
+                <h1 id="hero-heading">ISTN - Institut Sains dan Teknologi Nasional</h1>
+                <p>Membentuk generasi unggul di bidang sains dan teknologi untuk Indonesia</p>
+                <a href="#daftar" class="hero-cta">Daftar Sekarang</a>
+            </div>
+        </section>
+        
+        <!-- Programs Section -->
+        <section id="program-studi" class="section" aria-labelledby="programs-heading">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="programs-heading">Program Studi</h2>
+                    <p>Pilih program studi yang sesuai dengan minat dan tujuan karir Anda</p>
+                </div>
+                
+                <div class="tab-group" role="tablist" aria-label="Program study tabs">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="S1">Program Sarjana (S1)</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="S2">Program Magister (S2)</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="Profesi">Program Profesi</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="RPL">Program RPL</button>
+                </div>
+                
+                <div class="grid grid-cols-1 grid-cols-2" id="programs-container" role="tabpanel">
+                    <!-- Program cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- News Section -->
+        <section id="berita" class="section bg-gray" aria-labelledby="news-heading">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="news-heading">Berita & Sorotan</h2>
+                    <p>Dapatkan informasi terbaru tentang ISTN dan dunia pendidikan tinggi</p>
+                </div>
+                
+                <div class="grid grid-cols-1 grid-cols-2 grid-cols-4">
+                    <article class="card news-card">
+                        <div class="card-image" aria-hidden="true"></div>
+                        <div class="card-content">
+                            <div class="news-meta">
+                                <span class="badge badge-blue">Kerjasama</span>
+                                <span class="news-date">15 Mei 2023</span>
+                            </div>
+                            <h3>Rektor ISTN Lakukan Kunjungan ke ITB</h3>
+                            <p>Dalam rangka memperkuat kolaborasi antar institusi pendidikan tinggi, Rektor ISTN melakukan kunjungan ke ITB untuk membahas program pertukaran mahasiswa dan penelitian bersama.</p>
+                            <a href="#" class="card-link">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="card news-card">
+                        <div class="card-image" aria-hidden="true"></div>
+                        <div class="card-content">
+                            <div class="news-meta">
+                                <span class="badge badge-blue">Penelitian</span>
+                                <span class="news-date">10 Mei 2023</span>
+                            </div>
+                            <h3>ISTN Dorong Kedaulatan Digital Kesehatan</h3>
+                            <p>ISTN meluncurkan program penelitian untuk mengembangkan sistem kesehatan digital yang berdaulat untuk mendukung transformasi digital di sektor kesehatan Indonesia.</p>
+                            <a href="#" class="card-link">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="card news-card">
+                        <div class="card-image" aria-hidden="true"></div>
+                        <div class="card-content">
+                            <div class="news-meta">
+                                <span class="badge badge-blue">Kesempatan</span>
+                                <span class="news-date">5 Mei 2023</span>
+                            </div>
+                            <h3>ISTN Buka Peluang Magang di Jepang</h3>
+                            <p>Melalui kerjasama dengan beberapa perusahaan teknologi di Jepang, ISTN membuka kesempatan magang bagi mahasiswa terbaik untuk mendapatkan pengalaman internasional.</p>
+                            <a href="#" class="card-link">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="card news-card">
+                        <div class="card-image" aria-hidden="true"></div>
+                        <div class="card-content">
+                            <div class="news-meta">
+                                <span class="badge badge-blue">Prestasi</span>
+                                <span class="news-date">1 Mei 2023</span>
+                            </div>
+                            <h3>Mahasiswa ISTN Juara Kompetisi Hackathon Nasional</h3>
+                            <p>Tim mahasiswa dari program studi Teknik Informatika berhasil meraih juara pertama dalam kompetisi hackathon nasional dengan solusi smart city mereka.</p>
+                            <a href="#" class="card-link">Baca Selengkapnya →</a>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="text-center mb-10">
+                    <a href="#" class="btn btn-primary">Lihat Semua Berita</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Partners Section -->
+        <section id="kolaborasi" class="section" aria-labelledby="partners-heading">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="partners-heading">Kolaborasi Strategis</h2>
+                    <p>ISTN Kampus Kolaborasi: ISTN x Industri</p>
+                </div>
+                
+                <div class="partners-grid">
+                    <div class="partner-logo">
+                        <img src="https://picsum.photos/seed/google/150/100.jpg" alt="Google Indonesia" loading="lazy">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="https://picsum.photos/seed/microsoft/150/100.jpg" alt="Microsoft Indonesia" loading="lazy">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="https://picsum.photos/seed/telkom/150/100.jpg" alt="Telkom Indonesia" loading="lazy">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="https://picsum.photos/seed/pln/150/100.jpg" alt="PLN" loading="lazy">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="https://picsum.photos/seed/pertamina/150/100.jpg" alt="Pertamina" loading="lazy">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="https://picsum.photos/seed/biofarma/150/100.jpg" alt="Bio Farma" loading="lazy">
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="#" class="btn btn-outline">Menjadi Mitra Kami</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Alumni Section -->
+        <section id="alumni" class="section bg-gray" aria-labelledby="alumni-heading">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="alumni-heading">Alumni Highlights</h2>
+                    <p>Prestasi dan kontribusi alumni ISTN di berbagai bidang</p>
+                </div>
+                
+                <div class="carousel" id="alumni-carousel" aria-label="Alumni testimonials">
+                    <div class="carousel-inner" id="carousel-inner">
+                        <!-- Alumni cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <button class="carousel-btn prev" id="carousel-prev" aria-label="Previous slide">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    
+                    <button class="carousel-btn next" id="carousel-next" aria-label="Next slide">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    
+                    <div class="carousel-indicators" id="carousel-indicators">
+                        <!-- Indicators will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Podcast/Radio Section -->
+        <section class="section" aria-labelledby="podcast-heading">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="podcast-heading">ISTN Radio</h2>
+                    <p>Dengarkan podcast eksklusif dari para ahli dan tokoh inspiratif di bidang sains dan teknologi</p>
+                </div>
+                
+                <div class="grid grid-cols-1 grid-cols-2 grid-cols-3">
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="podcast-card">
+                                <div class="podcast-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="podcast-info">
+                                    <h3>Masa Depan Kecerdasan Buatan di Indonesia</h3>
+                                    <p class="podcast-speaker">Prof. Dr. Budi Santoso</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="podcast-duration">45:30</span>
+                                <a href="#" class="podcast-link">Dengarkan →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="podcast-card">
+                                <div class="podcast-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="podcast-info">
+                                    <h3>Transformasi Digital di Sektor Kesehatan</h3>
+                                    <p class="podcast-speaker">Dr. Ir. Afrianyah Noor, M.T.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="podcast-duration">38:15</span>
+                                <a href="#" class="podcast-link">Dengarkan →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="podcast-card">
+                                <div class="podcast-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="podcast-info">
+                                    <h3>Peluang Karir di Bidang Teknologi Informasi</h3>
+                                    <p class="podcast-speaker">Rina Sutrisno, S.Kom., M.M.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="podcast-duration">32:45</span>
+                                <a href="#" class="podcast-link">Dengarkan →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="tentang-kami" class="section bg-gray" aria-labelledby="about-heading">
+            <div class="container">
+                <div class="about-grid">
+                    <div>
+                        <h2 id="about-heading" class="mb-10">Tentang ISTN</h2>
+                        <div class="about-vision">
+                            <h3>Visi</h3>
+                            <p>Menjadi institusi sains dan teknologi terkemuka di Asia Tenggara yang menghasilkan lulusan berkarakter, inovatif, dan berdaya saing global.</p>
+                        </div>
+                        
+                        <div class="about-mission">
+                            <h3>Misi</h3>
+                            <ul>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>Menyelenggarakan pendidikan tinggi yang berkualitas di bidang sains dan teknologi</span>
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>Melaksanakan penelitian yang inovatif dan bermanfaat bagi masyarakat</span>
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>Mengembangkan kerjasama strategis dengan industri dan institusi terkemuka</span>
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>Membangun karakter lulusan yang berintegritas dan bertanggung jawab sosial</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="about-campus">
+                        <div class="card-image" aria-hidden="true"></div>
+                        <div class="card-content">
+                            <h3>Kampus ISTN</h3>
+                            <address>
+                                Jl. Cempaka Putih Tengah No.12, RT.10/RW.3, Cemp. Putih Tim., Kec. Cemp. Putih, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10510
+                                <p class="mt-6">+62 21 4244444</p>
+                                <p>info@istn.ac.id</p>
+                            </address>
+                            <div class="mt-6">
+                                <a href="#" class="map-link">Lihat di Peta</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Academic Calendar CTA -->
+        <section id="kalender-akademik" class="section" aria-labelledby="calendar-heading">
+            <div class="container">
+                <div class="cta">
+                    <h3 id="calendar-heading">Kalender Akademik</h3>
+                    <p>Dapatkan informasi lengkap tentang jadwal kegiatan akademik ISTN</p>
+                    <a href="#" class="cta-btn">Lihat Kalender</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Institut Sains dan Teknologi Nasional</h3>
+                    <p>Membentuk generasi unggul di bidang sains dan teknologi untuk Indonesia</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat dan Ketentuan</a></li>
+                        <li><a href="#">Peta Situs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Kontak</h4>
+                    <address>
+                        Jl. Cempaka Putih Tengah No.12, RT.10/RW.3, Cemp. Putih Tim., Kec. Cemp. Putih, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10510
+                        <p class="mt-6">+62 21 4244444</p>
+                        <p>info@istn.ac.id</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Institut Sains dan Teknologi Nasional (ISTN). Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for the website
+        const siteData = {
+            programs: {
+                S1: [
+                    { name: "Teknik Informatika", description: "Fokus pada pengembangan perangkat lunak dan kecerdasan buatan" },
+                    { name: "Sistem Informasi", description: "Mengintegrasikan teknologi informasi dengan kebutuhan bisnis" },
+                    { name: "Teknik Elektro", description: "Studi tentang listrik, elektronik, dan elektromagnetisme" },
+                    { name: "Teknik Mesin", description: "Desain, analisis, dan manufaktur sistem mekanikal" },
+                ],
+                S2: [
+                    { name: "Magister Teknik Informatika", description: "Pendalaman bidang kecerdasan buatan dan data science" },
+                    { name: "Magister Sistem Informasi", description: "Strategi implementasi TI dalam organisasi modern" },
+                    { name: "Magister Teknik Elektro", description: "Penelitian lanjutan dalam sistem tenaga dan kontrol" },
+                ],
+                Profesi: [
+                    { name: "Profesi Insinyur", description: "Program pendidikan profesi untuk menjadi insinyur profesional" },
+                    { name: "Profesi Akuntansi", description: "Persiapan untuk menjadi akuntan profesional bersertifikat" },
+                ],
+                RPL: [
+                    { name: "RPL Teknik Informatika", description: "Program pengakuan pembelajaran lampau untuk Teknik Informatika" },
+                    { name: "RPL Sistem Informasi", description: "Program pengakuan pembelajaran lampau untuk Sistem Informasi" },
+                ],
+            },
+            alumni: [
+                {
+                    name: "Dr. Ir. Afrianyah Noor, M.T.",
+                    title: "Direktur Teknologi Informasi, Kementerian Kesehatan RI",
+                    quote: "ISTN memberikan fondasi teknologi yang kuat yang memungkinkan saya berkontribusi pada transformasi digital di sektor kesehatan Indonesia.",
+                    image: "https://picsum.photos/seed/alumni1/400/300.jpg",
+                },
+                {
+                    name: "Prof. Dr. Bambang P. Hadi, S.T., M.T.",
+                    title: "Guru Besar Teknik Elektro, Universitas Indonesia",
+                    quote: "Pendidikan di ISTN membuka banyak peluang karir dan penelitian. Saya sangat berterima kasih kepada para dosen yang telah membimbing saya.",
+                    image: "https://picsum.photos/seed/alumni2/400/300.jpg",
+                },
+                {
+                    name: "Rina Sutrisno, S.Kom., M.M.",
+                    title: "CEO, TechVenture Indonesia",
+                    quote: "Kombinasi pengetahuan teknis dan bisnis yang saya dapatkan di ISTN menjadi modal utama dalam membangun perusahaan teknologi saya.",
+                    image: "https://picsum.photos/seed/alumni3/400/300.jpg",
+                },
+            ],
+        };
+
+        // DOM Elements
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const programTabs = document.querySelectorAll('.tab-btn');
+        const programsContainer = document.getElementById('programs-container');
+        const carouselInner = document.getElementById('carousel-inner');
+        const carouselIndicators = document.getElementById('carousel-indicators');
+        const carouselPrev = document.getElementById('carousel-prev');
+        const carouselNext = document.getElementById('carousel-next');
+
+        // State
+        let currentProgramTab = 'S1';
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPrograms(currentProgramTab);
+            renderAlumniCarousel();
+            setupEventListeners();
+            startSlideShow();
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                const isExpanded = mobileMenu.classList.contains('active');
+                mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+            });
+
+            // Program tabs
+            programTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Update active state
+                    programTabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    this.classList.add('active');
+                    this.setAttribute('aria-selected', 'true');
+                    
+                    // Update content
+                    currentProgramTab = this.getAttribute('data-tab');
+                    renderPrograms(currentProgramTab);
+                });
+            });
+
+            // Carousel controls
+            carouselPrev.addEventListener('click', function() {
+                goToSlide(currentSlide - 1);
+                resetSlideShow();
+            });
+
+            carouselNext.addEventListener('click', function() {
+                goToSlide(currentSlide + 1);
+                resetSlideShow();
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (mobileMenu.classList.contains('active')) {
+                            mobileMenu.classList.remove('active');
+                            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                });
+            });
+        }
+
+        // Render Programs
+        function renderPrograms(tab) {
+            const programs = siteData.programs[tab];
+            programsContainer.innerHTML = '';
+            
+            programs.forEach(program => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-content">
+                        <h3>${program.name}</h3>
+                        <p>${program.description}</p>
+                        <a href="#" class="card-link">Pelajari Lebih Lanjut →</a>
+                    </div>
+                `;
+                programsContainer.appendChild(card);
+            });
+        }
+
+        // Render Alumni Carousel
+        function renderAlumniCarousel() {
+            // Clear existing content
+            carouselInner.innerHTML = '';
+            carouselIndicators.innerHTML = '';
+            
+            // Create slides
+            siteData.alumni.forEach((alumnus, index) => {
+                // Create slide
+                const slide = document.createElement('div');
+                slide.className = 'carousel-item';
+                slide.innerHTML = `
+                    <div class="card alumni-card">
+                        <div class="card-image" aria-hidden="true" style="background-image: url('${alumnus.image}'); background-size: cover; background-position: center;"></div>
+                        <div class="card-content">
+                            <h3>${alumnus.name}</h3>
+                            <p class="alumni-title">${alumnus.title}</p>
+                            <blockquote class="alumni-quote">"${alumnus.quote}"</blockquote>
+                        </div>
+                    </div>
+                `;
+                carouselInner.appendChild(slide);
+                
+                // Create indicator
+                const indicator = document.createElement('button');
+                indicator.className = `carousel-indicator ${index === 0 ? 'active' : ''}`;
+                indicator.setAttribute('aria-label', `Go to slide ${index + 1}`);
+                indicator.setAttribute('aria-current', index === 0 ? 'true' : 'false');
+                indicator.addEventListener('click', () => {
+                    goToSlide(index);
+                    resetSlideShow();
+                });
+                carouselIndicators.appendChild(indicator);
+            });
+        }
+
+        // Carousel Functions
+        function goToSlide(index) {
+            const totalSlides = siteData.alumni.length;
+            
+            // Wrap around if needed
+            if (index < 0) {
+                index = totalSlides - 1;
+            } else if (index >= totalSlides) {
+                index = 0;
+            }
+            
+            // Update current slide
+            currentSlide = index;
+            
+            // Update slide position
+            carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update indicators
+            const indicators = carouselIndicators.querySelectorAll('.carousel-indicator');
+            indicators.forEach((indicator, i) => {
+                if (i === currentSlide) {
+                    indicator.classList.add('active');
+                    indicator.setAttribute('aria-current', 'true');
+                } else {
+                    indicator.classList.remove('active');
+                    indicator.setAttribute('aria-current', 'false');
+                }
+            });
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function startSlideShow() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetSlideShow() {
+            clearInterval(slideInterval);
+            startSlideShow();
+        }
+    </script>
+</body>
+</html>

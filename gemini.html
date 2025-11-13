@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTN Baru - Universitas Teknik & Sains</title>
+    <meta name="description" content="Universitas yang Unggul dalam Pendidikan Teknik, Sains, dan Terapan. Aksesibilitas WCAG 2.2 AA, Performa Tinggi.">
+    
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="ISTN Baru - Universitas Teknik & Sains">
+    <meta property="og:description" content="Membangun Masa Depan Teknologi dan Sains Indonesia.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="[TODO: REPLACE_URL]">
+    <meta property="og:image" content="[TODO: REPLACE_IMAGE_URL]">
+
+    <style>
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'indigo-600': '#4f46e5',
+                        'blue-600': '#2563eb',
+                        'purple-600': '#9333ea',
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    },
+                },
+            }
+        }
+    </script>
+</head>
+<body class="bg-white">
+
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        // Import React hooks for internal use (since we're using Babel/CDN, these are globally available as React.useState etc.)
+        const { useState, useEffect, useRef } = React;
+
+        // --- DATA SOURCE ---
+        const WEBSITE_DATA = {
+          headerLinks: [
+            { title: "Beranda", href: "#beranda" },
+            { title: "Program Studi", href: "#program-studi" },
+            { title: "Beasiswa", href: "/beasiswa" },
+            { title: "Karir", href: "/karir" },
+            { title: "Daftar", href: "/daftar", isCta: true },
+            { title: "Tentang Kami", href: "#kampus-info" },
+            { title: "Alumni", href: "#alumni" },
+            { title: "Berita", href: "#berita" },
+            { title: "Kolaborasi Strategis", href: "#kolaborasi" },
+            { title: "TDC", href: "/tdc" },
+            { title: "Kemahasiswaan", href: "/kemahasiswaan" },
+            { title: "Laporan Tahunan", href: "/laporan" },
+            { title: "Aplikasi Internal", href: "/aplikasi" },
+            { title: "Kalender Akademik", href: "/kalender" },
+          ],
+          hero: {
+            title: "Membangun Masa Depan Teknologi dan Sains Indonesia",
+            subtitle: "Universitas yang Unggul dalam Pendidikan Teknik, Sains, dan Terapan.",
+            cta1: "Daftar Sekarang",
+            cta2: "Lihat Program Studi",
+          },
+          programs: {
+            tabs: [
+              { key: "S1", label: "Sarjana (S1)" },
+              { key: "S2", label: "Magister (S2)" },
+              { key: "Profesi", label: "Program Profesi" },
+              { key: "RPL", label: "Rekognisi Pembelajaran Lampau (RPL)" },
+            ],
+            content: {
+              S1: [
+                "Teknik Elektro", "Teknik Mesin", "Teknik Sipil", "Arsitektur", "Informatika", "Manajemen Bisnis", "Farmasi"
+              ],
+              S2: [
+                "Teknik Elektro", "Teknik Sipil"
+              ],
+              Profesi: [
+                "Profesi Insinyur"
+              ],
+              RPL: [
+                "RPL untuk Program S1 Teknik dan Non-Teknik"
+              ],
+            }
+          },
+          news: [
+            { id: 1, title: "Rektor ISTN Lakukan Kunjungan ke ITB untuk Penguatan Kolaborasi", date: "10 Nov 2025" },
+            { id: 2, title: "ISTN Dorong Kedaulatan Digital Kesehatan melalui Riset Inovatif", date: "05 Nov 2025" },
+            { id: 3, title: "ISTN Buka Peluang Magang di Jepang untuk Mahasiswa Unggulan", date: "28 Okt 2025" },
+            { id: 4, title: "Workshop Keahlian AI/ML Tingkatkan Daya Saing Lulusan", date: "20 Okt 2025" },
+            { id: 5, title: "Penerimaan Mahasiswa Baru Gelombang 2 Dibuka!", date: "15 Okt 2025" },
+            { id: 6, title: "ISTN Raih Penghargaan Kampus Terbaik dalam Riset Terapan", date: "10 Okt 2025" },
+          ],
+          partners: {
+            heading: "ISTN Kampus Kolaborasi: ISTN x Industri",
+            logos: [
+              "Perusahaan Teknologi A", "BUMN Energi B", "Startup Edukasi C", "Institusi Riset D", "Pemerintah E", "Organisasi Internasional F"
+            ]
+          },
+          alumni: {
+            heading: "Sorotan Alumni Berprestasi",
+            highlights: [
+              { name: "Dr. Ir. Afrianyah Noor", role: "CEO Tech-Innovate Corp.", year: "Lulusan 1995", quote: "Pondasi ilmu dari ISTN membuka jalan karir global." },
+              { name: "Siti Rahmawati, S.Kom, M.T.", role: "Lead Data Scientist", year: "Lulusan 2010", quote: "Kurikulum yang relevan mempersiapkan saya untuk era digital." },
+            ]
+          },
+          campusInfo: {
+            about: {
+              heading: "Tentang Kami: Visi dan Misi",
+              vision: "Menjadi universitas unggulan yang menghasilkan lulusan berdaya saing global dalam bidang teknik, sains, dan terapan.",
+              mission: [
+                "Menyelenggarakan pendidikan berkualitas tinggi dan relevan.",
+                "Melaksanakan penelitian inovatif yang berdampak pada masyarakat.",
+                "Mengembangkan kemitraan strategis dengan industri dan institusi global."
+              ]
+            },
+            address: {
+              heading: "Lokasi Kampus Utama",
+              street: "Jl. Lenteng Agung Raya No.20, Jakarta Selatan",
+              phone: "+62 21 1234 5678",
+              email: "info@istn.ac.id",
+            }
+          },
+          footerLinks: [
+            { title: "Privasi & Kebijakan", href: "/privasi" },
+            { title: "Peta Situs", href: "/sitemap" },
+            { title: "Kontak", href: "#kampus-info" },
+          ]
+        };
+
+        // --- HELPER COMPONENTS ---
+
+        const Container = ({ children, className = "" }) => (
+          <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>
+            {children}
+          </div>
+        );
+
+        const SectionHeading = ({ children, id, className = "" }) => (
+          <h2 id={id} className={`text-3xl sm:text-4xl font-extrabold text-gray-900 mb-8 text-center ${className}`}>
+            {children}
+          </h2>
+        );
+
+        const Badge = ({ children, className = "" }) => (
+          <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium bg-indigo-100 text-indigo-800 ${className}`}>
+            {children}
+          </span>
+        );
+
+        const TabGroup = ({ tabs, onTabChange }) => {
+          const [activeTab, setActiveTab] = useState(tabs[0].key);
+
+          const handleClick = (key) => {
+            setActiveTab(key);
+            onTabChange(key);
+          };
+
+          return (
+            <div className="flex justify-center mb-8 overflow-x-auto" role="tablist" aria-label="Program Studi">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  role="tab"
+                  aria-selected={activeTab === tab.key}
+                  aria-controls={`panel-${tab.key}`}
+                  onClick={() => handleClick(tab.key)}
+                  className={`flex-shrink-0 px-4 py-2 text-sm font-medium transition duration-150 ease-in-out border-b-2 
+                    ${activeTab === tab.key
+                      ? 'text-indigo-600 border-indigo-600 shadow-inner'
+                      : 'text-gray-500 border-transparent hover:text-indigo-600 hover:border-gray-300'
+                    }`}
+                  tabIndex={0}
+                  id={`tab-${tab.key}`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          );
+        };
+
+        const Card = ({ children, className = "" }) => (
+          <div className={`bg-white shadow-xl hover:shadow-2xl transition duration-300 rounded-2xl p-6 ${className}`}>
+            {children}
+          </div>
+        );
+
+        const LogoCloud = ({ logos }) => (
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6 items-center">
+            {logos.map((logo, index) => (
+              <div key={index} className="flex justify-center items-center h-24 p-4 grayscale hover:grayscale-0 transition duration-300 opacity-75 hover:opacity-100">
+                {/* SVG Logo Placeholder */}
+                <svg aria-label={`${logo} Logo`} role="img" viewBox="0 0 100 100" className="w-full h-full text-gray-400">
+                  <rect width="100" height="100" fill="currentColor" rx="15" />
+                  <text x="50" y="55" fontSize="20" fill="white" textAnchor="middle" dominantBaseline="middle">{`P${index + 1}`}</text>
+                </svg>
+                <span className="sr-only">{logo}</span>
+              </div>
+            ))}
+          </div>
+        );
+
+        const CTAButton = ({ children, href, primary = false, className = "", ariaLabel }) => (
+          <a
+            href={href}
+            className={`inline-flex items-center justify-center px-8 py-3 text-base font-medium rounded-full transition duration-300 shadow-lg ${primary
+                ? 'text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
+                : 'text-indigo-600 bg-white border border-indigo-600 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
+              } ${className}`}
+            aria-label={ariaLabel || children}
+          >
+            {children}
+          </a>
+        );
+
+        const Carousel = ({ items, renderItem, sectionTitle }) => {
+          const [currentIndex, setCurrentIndex] = useState(0);
+          const totalItems = items.length;
+          const carouselRef = useRef(null);
+          
+          const isReducedMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+          
+          useEffect(() => {
+              if (isReducedMotion) return;
+              
+              const interval = setInterval(() => {
+                  setCurrentIndex(prevIndex => (prevIndex + 1) % totalItems);
+              }, 5000);
+              
+              return () => clearInterval(interval);
+          }, [totalItems, isReducedMotion]);
+          
+          const goToPrev = () => {
+              setCurrentIndex(prevIndex => (prevIndex - 1 + totalItems) % totalItems);
+          };
+          
+          const goToNext = () => {
+              setCurrentIndex(prevIndex => (prevIndex + 1) % totalItems);
+          };
+          
+          const handleKeyDown = (event) => {
+              if (event.key === 'ArrowLeft') {
+                  goToPrev();
+              } else if (event.key === 'ArrowRight') {
+                  goToNext();
+              }
+          };
+
+          // Calculate transform value to show one item at a time (mobile)
+          const translateXValue = -(currentIndex * 100);
+
+          return (
+            <div className="relative" onKeyDown={handleKeyDown} role="region" aria-label={sectionTitle}>
+              {/* Carousel Track (Mobile: single item view with overflow) */}
+              <div className="overflow-hidden">
+                <div
+                  ref={carouselRef}
+                  className="flex transition-transform duration-500 ease-in-out md:grid md:grid-cols-3 md:gap-6"
+                  style={{ 
+                    width: isReducedMotion ? '100%' : `${totalItems * 100}%`, // Adjust width dynamically if not reduced motion
+                    transform: isReducedMotion ? 'none' : `translateX(${translateXValue}%)` // Use JS animation if not reduced motion
+                  }}
+                >
+                  {items.map((item, index) => (
+                    <div
+                      key={index}
+                      className="w-full flex-shrink-0 md:w-auto md:col-span-1"
+                      style={{ width: isReducedMotion ? 'auto' : `${100 / totalItems}%` }}
+                      aria-hidden={index !== currentIndex && window.innerWidth < 768} // Hide only on mobile if not current
+                      tabIndex={index === currentIndex ? 0 : -1} // Only focusable if current
+                    >
+                      {renderItem(item, index)}
+                    </div>
+                  ))}
+                </div>
+                {/* Fallback grid view for desktop and reduced motion */}
+                <div className="hidden md:grid md:grid-cols-3 md:gap-6">
+                    {items.map((item, index) => (
+                        <div key={index} className="col-span-1">
+                            {renderItem(item, index)}
+                        </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* Controls - Hide on desktop where grid is visible */}
+              <div className="absolute top-1/2 left-0 right-0 transform -translate-y-1/2 flex justify-between px-4 md:hidden">
+                <button
+                  onClick={goToPrev}
+                  className="p-3 rounded-full bg-white/70 backdrop-blur-sm shadow-md text-gray-800 hover:bg-white transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  aria-label={`Previous ${sectionTitle} item`}
+                  tabIndex={0}
+                >
+                  &lt;
+                </button>
+                <button
+                  onClick={goToNext}
+                  className="p-3 rounded-full bg-white/70 backdrop-blur-sm shadow-md text-gray-800 hover:bg-white transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  aria-label={`Next ${sectionTitle} item`}
+                  tabIndex={0}
+                >
+                  &gt;
+                </button>
+              </div>
+
+              {/* Indicators - Hide on desktop where grid is visible */}
+              <div className="flex justify-center mt-6 space-x-2 md:hidden">
+                {items.map((_, index) => (
+                  <button
+                    key={index}
+                    className={`w-3 h-3 rounded-full transition duration-300 ${index === currentIndex ? 'bg-indigo-600' : 'bg-gray-300 hover:bg-gray-400'}`}
+                    onClick={() => setCurrentIndex(index)}
+                    aria-label={`Go to ${sectionTitle} item ${index + 1}`}
+                    aria-current={index === currentIndex ? 'true' : 'false'}
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        };
+
+        // --- MAIN LAYOUT COMPONENTS ---
+
+        const TopBar = () => (
+          <div className="bg-gray-900 text-white text-xs py-2 hidden sm:block" aria-label="Informasi Kontak Cepat">
+            <Container className="flex justify-between items-center">
+              <p>Pendaftaran Tahun Akademik 2026/2027 Telah Dibuka!</p>
+              <div className="space-x-4">
+                <a href="tel:+622112345678" className="hover:text-indigo-400 transition-colors" aria-label="Telepon Kampus">Telp: +62 21 1234 5678</a>
+                <a href="mailto:info@istn.ac.id" className="hover:text-indigo-400 transition-colors" aria-label="Email Kampus">Email: info@istn.ac.id</a>
+              </div>
+            </Container>
+          </div>
+        );
+
+        const Navbar = ({ links }) => {
+          const [isOpen, setIsOpen] = useState(false);
+          const [isSticky, setIsSticky] = useState(false);
+          const navRef = useRef(null);
+
+          useEffect(() => {
+            const handleScroll = () => {
+              // Simple check to enable sticky behavior
+              setIsSticky(window.scrollY > 50); 
+            };
+            window.addEventListener('scroll', handleScroll);
+            return () => window.removeEventListener('scroll', handleScroll);
+          }, []);
+
+          const ctaLink = links.find(link => link.isCta);
+          const regularLinks = links.filter(link => !link.isCta);
+
+          const handleLinkClick = () => {
+            setIsOpen(false);
+          };
+
+          return (
+            <header className={`w-full z-30 transition duration-300 ${isSticky ? 'sticky top-0 shadow-2xl bg-white/95 backdrop-blur-sm' : 'bg-white shadow-md'}`} ref={navRef}>
+              <Container className="py-4">
+                <div className="flex justify-between items-center">
+                  {/* Logo/Brand */}
+                  <a href="#beranda" className="flex items-center space-x-2 text-2xl font-black text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded" aria-label="ISTN - Kembali ke Beranda">
+                    {/* SVG Logo Placeholder */}
+                    <svg viewBox="0 0 50 50" className="w-8 h-8 text-indigo-600">
+                      <rect x="0" y="0" width="50" height="50" fill="currentColor" rx="10" />
+                      <text x="25" y="35" fontSize="30" fill="white" textAnchor="middle" fontWeight="bold">T</text>
+                    </svg>
+                    <span>ISTN</span>
+                  </a>
+
+                  {/* Desktop Nav */}
+                  <nav className="hidden lg:flex space-x-6" aria-label="Navigasi Utama">
+                    {regularLinks.map((link) => (
+                      <a
+                        key={link.title}
+                        href={link.href}
+                        onClick={handleLinkClick}
+                        className="text-gray-700 hover:text-indigo-600 font-medium transition duration-150 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded px-1"
+                        aria-label={link.title}
+                      >
+                        {link.title}
+                      </a>
+                    ))}
+                  </nav>
+
+                  {/* Desktop CTA */}
+                  <div className="hidden lg:block">
+                    {ctaLink && (
+                      <CTAButton href={ctaLink.href} primary={true} ariaLabel={`Tindakan Utama: ${ctaLink.title}`}>
+                        {ctaLink.title}
+                      </CTAButton>
+                    )}
+                  </div>
+
+                  {/* Mobile Menu Button */}
+                  <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="lg:hidden p-2 rounded-md text-gray-700 hover:text-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    aria-expanded={isOpen}
+                    aria-controls="mobile-menu"
+                    aria-label="Toggle navigasi menu"
+                  >
+                    {/* Hamburger/Close icon placeholder */}
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      {isOpen ? (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                      ) : (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
+                      )}
+                    </svg>
+                  </button>
+                </div>
+              </Container>
+
+              {/* Mobile Menu (Hidden by default, shown when isOpen is true) */}
+              <nav id="mobile-menu" className={`lg:hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-screen opacity-100 py-4' : 'max-h-0 opacity-0 overflow-hidden'}`} aria-label="Navigasi Mobile">
+                <div className="flex flex-col space-y-2 px-4">
+                  {links.map((link) => (
+                    <a
+                      key={link.title}
+                      href={link.href}
+                      onClick={handleLinkClick}
+                      className={`block px-3 py-2 rounded-md text-base font-medium transition duration-150 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 ${link.isCta ? 'bg-indigo-50 text-indigo-700 font-bold border-l-4 border-indigo-600' : ''}`}
+                    >
+                      {link.title}
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            </header>
+          );
+        };
+
+        const Hero = ({ data }) => (
+          <main id="beranda" role="main" tabIndex="-1" aria-labelledby="hero-heading">
+            {/* Skip to Content Link (Hidden until focused) */}
+            <a href="#main-content" className="sr-only focus:not-sr-only absolute top-4 left-4 bg-indigo-600 text-white p-3 z-50 rounded-lg">
+              Skip to Main Content
+            </a>
+            <div className="pt-16 pb-24 bg-white overflow-hidden sm:pt-24 lg:pt-32">
+              <Container>
+                <div className="lg:grid lg:grid-cols-12 lg:gap-8">
+                  <div className="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                    <h1 id="hero-heading" className="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                      <span className="block xl:inline">{data.title.split(' ')[0]}</span>{' '}
+                      <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 xl:inline">{data.title.split(' ').slice(1).join(' ')}</span>
+                    </h1>
+                    <p className="mt-3 text-base text-gray-500 sm:mt-5 sm:text-xl lg:text-lg xl:text-xl">
+                      {data.subtitle}
+                    </p>
+                    <div className="mt-8 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left lg:mx-0">
+                      <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <CTAButton href="/daftar" primary={true} ariaLabel="Ayo Daftar Sekarang">
+                          {data.cta1}
+                        </CTAButton>
+                        <CTAButton href="#program-studi" primary={false} ariaLabel="Lihat Semua Program Studi">
+                          {data.cta2}
+                        </CTAButton>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:col-span-6">
+                    {/* Placeholder Image for Hero */}
+                    <div className="aspect-w-16 aspect-h-9 sm:aspect-w-2 sm:aspect-h-1 lg:aspect-w-16 lg:aspect-h-9">
+                      <img
+                        className="w-full h-auto object-cover rounded-3xl shadow-2xl transition-transform duration-500 hover:scale-[1.01]"
+                        src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3MudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI2U1ZTVlNSIvPjx0ZXh0IHg9IjQwMCIgeT0iMzAwIiBmb250LXNpemU9IjQwIiBmb250LWZhbWlseT0iQXJpYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YzYyNzIiPkhlcm8gUGxhY2Vob2xkZXI8L3RleHQ+PC9zdmc+"
+                        alt="Kampus modern ISTN dengan mahasiswa yang aktif belajar"
+                        loading="lazy"
+                        aria-hidden="false"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </Container>
+            </div>
+          </main>
+        );
+
+        const ProgramsSection = ({ data }) => {
+          const [activeTab, setActiveTab] = useState(data.programs.tabs[0].key);
+
+          return (
+            <section id="program-studi" className="py-20 bg-gray-50 scroll-mt-20" aria-labelledby="program-studi-heading">
+              <Container>
+                <SectionHeading id="program-studi-heading">Program Studi Unggulan</SectionHeading>
+                <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Temukan jenjang pendidikan yang sesuai dengan aspirasi karir Anda, dari Sarjana hingga Profesi.</p>
+
+                <TabGroup tabs={data.programs.tabs} onTabChange={setActiveTab} />
+
+                {/* Content Panel */}
+                <div id={`panel-${activeTab}`} role="tabpanel" tabIndex={0} aria-labelledby={`tab-${activeTab}`} className="mt-8 transition-opacity duration-300">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {data.programs.content[activeTab].map((program, index) => (
+                      <Card key={index} className="flex flex-col items-start p-4">
+                        <Badge className="mb-2">{activeTab}</Badge>
+                        <h3 className="text-xl font-semibold text-gray-900">{program}</h3>
+                        <p className="text-sm text-gray-500 mt-1">Fokus pada {program.includes('Teknik') ? 'inovasi teknik' : program.includes('Manajemen') ? 'strategi bisnis' : 'disiplin ilmu'}</p>
+                        <a href={`/prodi/${program.toLowerCase().replace(/\s/g, '-')}`} className="mt-3 text-indigo-600 hover:text-indigo-800 text-sm font-medium transition-colors" aria-label={`Lihat detail program studi ${program}`}>
+                          Lihat Detail &rarr;
+                        </a>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </Container>
+            </section>
+          );
+        };
+
+        const NewsHighlights = ({ news }) => {
+          const renderNewsItem = (item, index) => (
+            <Card className="flex flex-col h-full hover:shadow-indigo-200/50" role="group" aria-label={`Berita: ${item.title}`} tabIndex={index === 0 ? 0 : -1}>
+              {/* Placeholder image for news */}
+              <img
+                className="w-full h-48 object-cover rounded-xl mb-4"
+                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI2U1ZTVlNSIvPjx0ZXh0IHg9IjIwMCIgeT0iMTI1IiBmb250LXNpemU9IjIwIiBmb250LWZhbWlseT0iQXJpYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YzYyNzIiPkJlcnRhUGxhY2Vob2xkZXI8L3RleHQ+PC9zdmc+"
+                alt={`Ilustrasi berita tentang ${item.title}`}
+                loading="lazy"
+              />
+              <p className="text-xs text-gray-500 mt-auto">{item.date}</p>
+              <h3 className="text-lg font-bold text-gray-900 mt-1 line-clamp-2">{item.title}</h3>
+              <a href={`/berita/${item.id}`} className="mt-3 text-sm text-indigo-600 hover:text-indigo-800 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" aria-label={`Baca selengkapnya: ${item.title}`} tabIndex={0}>
+                Baca Selengkapnya &rarr;
+              </a>
+            </Card>
+          );
+
+          return (
+            <section id="berita" className="py-20 bg-white scroll-mt-20" aria-labelledby="news-heading">
+              <Container>
+                <SectionHeading id="news-heading">Berita & Highlights Kampus</SectionHeading>
+                <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Ikuti perkembangan terkini, prestasi, dan kegiatan kolaborasi dari ISTN.</p>
+
+                <Carousel items={news} renderItem={renderNewsItem} sectionTitle="Berita dan Sorotan" />
+              </Container>
+            </section>
+          );
+        };
+
+        const PartnersCollaboration = ({ data }) => (
+          <section id="kolaborasi" className="py-20 bg-gray-50 scroll-mt-20" aria-labelledby="partners-heading">
+            <Container>
+              <SectionHeading id="partners-heading">{data.partners.heading}</SectionHeading>
+              <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">ISTN bekerjasama dengan berbagai perusahaan, institusi, dan organisasi terkemuka di dalam dan luar negeri.</p>
+
+              <LogoCloud logos={data.partners.logos} />
+
+              <div className="mt-12 text-center">
+                <CTAButton href="/kolaborasi-strategis" primary={false} ariaLabel="Jelajahi Peluang Kolaborasi">
+                  Jelajahi Lebih Lanjut
+                </CTAButton>
+              </div>
+            </Container>
+          </section>
+        );
+
+        const AlumniHighlights = ({ data }) => (
+          <section id="alumni" className="py-20 bg-white scroll-mt-20" aria-labelledby="alumni-heading">
+            <Container>
+              <SectionHeading id="alumni-heading">{data.alumni.heading}</SectionHeading>
+              <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Kisah sukses para alumni yang telah berkontribusi di berbagai sektor industri dan pemerintahan.</p>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {data.alumni.highlights.map((alumni, index) => (
+                  <Card key={index} className="relative p-6 border-t-4 border-indigo-600 shadow-xl hover:shadow-indigo-300/50">
+                    <blockquote className="italic text-gray-600 leading-relaxed">
+                      &quot;{alumni.quote}&quot;
+                    </blockquote>
+                    <div className="mt-4 flex items-center">
+                      {/* Profile image placeholder */}
+                      <div className="flex-shrink-0">
+                        <div className="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xl">
+                          {alumni.name[0]}
+                        </div>
+                      </div>
+                      <div className="ml-4">
+                        <p className="text-lg font-semibold text-gray-900">{alumni.name}</p>
+                        <p className="text-sm text-indigo-600">{alumni.role} ({alumni.year})</p>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </Container>
+          </section>
+        );
+
+        const MediaTeaser = () => (
+          <section className="py-20 bg-gray-50" aria-label="Media Sosial dan Podcast">
+            <Container>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                {/* Social Media Wall Teaser */}
+                <Card className="p-8">
+                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Ikuti Kami di Media Sosial 📸</h3>
+                  <p className="text-gray-600 mb-6">Dapatkan konten visual terbaru, informasi kegiatan mahasiswa, dan pengumuman penting langsung dari Instagram dan YouTube.</p>
+                  <div className="space-x-4">
+                    <CTAButton href="/instagram" primary={true} className="w-full sm:w-auto" ariaLabel="Kunjungi Instagram ISTN">Instagram</CTAButton>
+                    <CTAButton href="/youtube" primary={false} className="w-full sm:w-auto mt-2 sm:mt-0" ariaLabel="Kunjungi YouTube ISTN">YouTube</CTAButton>
+                  </div>
+                  {/* Placeholder Grid */}
+                  <div className="grid grid-cols-3 gap-2 mt-6">
+                    {[...Array(6)].map((_, i) => (
+                      <div key={i} className="aspect-square bg-gray-200 rounded-lg" aria-label="Postingan media sosial placeholder"></div>
+                    ))}
+                  </div>
+                </Card>
+
+                {/* Podcast/Radio Teaser */}
+                <Card className="p-8">
+                  <h3 className="text-2xl font-bold mb-4 text-gray-900">ISTN Podcast & Radio 🎙️</h3>
+                  <p className="text-gray-600 mb-6">Dengarkan pembahasan mendalam tentang teknologi, riset, dan karir bersama pakar dan alumni ISTN.</p>
+                  <div className="flex items-center space-x-4">
+                    <div className="h-16 w-16 bg-gradient-to-tr from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white text-3xl font-bold">
+                      <span role="img" aria-label="Mikrofon">🎤</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-indigo-600">Episode Terbaru: "Inovasi Sektor ESDM"</p>
+                      <a href="/podcast" className="text-sm text-gray-500 hover:text-indigo-600 transition-colors" aria-label="Dengarkan Podcast Terbaru">Dengarkan Sekarang &rarr;</a>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </Container>
+          </section>
+        );
+
+        const CampusInfo = ({ data }) => (
+          <section id="kampus-info" className="py-20 bg-white scroll-mt-20" aria-labelledby="about-heading">
+            <Container>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                {/* About/Visi Misi */}
+                <div className="p-6">
+                  <SectionHeading id="about-heading" className="text-left text-3xl mb-4">
+                    {data.campusInfo.about.heading}
+                  </SectionHeading>
+                  <div className="space-y-6">
+                    <h4 className="text-xl font-semibold text-indigo-600">Visi</h4>
+                    <blockquote className="p-4 border-l-4 border-indigo-500 bg-indigo-50 italic text-gray-700 rounded">
+                      {data.campusInfo.about.vision}
+                    </blockquote>
+
+                    <h4 className="text-xl font-semibold text-indigo-600">Misi</h4>
+                    <ul className="space-y-3 text-gray-600 list-disc list-inside" role="list">
+                      {data.campusInfo.about.mission.map((m, i) => (
+                        <li key={i}>{m}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Address & Map CTA */}
+                <div className="p-6 bg-gray-50 rounded-2xl shadow-inner">
+                  <SectionHeading id="address-heading" className="text-left text-3xl mb-4">
+                    {data.campusInfo.address.heading}
+                  </SectionHeading>
+                  <address className="not-italic text-gray-700 space-y-3">
+                    <p className="font-medium">{data.campusInfo.address.street}</p>
+                    <p>Telepon: <a href={`tel:${data.campusInfo.address.phone}`} className="text-indigo-600 hover:underline">{data.campusInfo.address.phone}</a></p>
+                    <p>Email: <a href={`mailto:${data.campusInfo.address.email}`} className="text-indigo-600 hover:underline">{data.campusInfo.address.email}</a></p>
+                  </address>
+
+                  <div className="mt-8">
+                    <CTAButton href="/peta" primary={true} className="w-full" ariaLabel="Lihat Lokasi Kampus di Peta">
+                      Lihat di Google Maps
+                    </CTAButton>
+                  </div>
+
+                  {/* Map Placeholder */}
+                  <div className="mt-6 aspect-w-16 aspect-h-9">
+                    <img
+                      className="w-full h-full object-cover rounded-xl border border-gray-300"
+                      src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI2QxZDVkOCIvPjx0ZXh0IHg9IjIwMCIgeT0iMTI1IiBmb250LXNpemU9IjIwIiBmb250LWZhbWlseT0iQXJpYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YzYyNzIiPk1hcCBQbGFjZWhvbGRlcjwvZGV4dD48L3N2Zz4="
+                      alt="Peta lokasi kampus ISTN"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+            </Container>
+          </section>
+        );
+
+        const AcademicCalendarCTA = () => (
+          <section className="py-16 bg-gradient-to-r from-blue-600 to-purple-600" aria-labelledby="calendar-cta-heading">
+            <Container className="text-center">
+              <h2 id="calendar-cta-heading" className="text-3xl font-extrabold text-white mb-4">
+                Jangan Lewatkan Tanggal Penting!
+              </h2>
+              <p className="text-indigo-100 mb-8 max-w-2xl mx-auto">
+                Akses Kalender Akademik untuk informasi lengkap mengenai jadwal perkuliahan, ujian, dan hari libur.
+              </p>
+              <CTAButton href="/kalender" primary={false} className="bg-white text-indigo-700 hover:bg-gray-100 shadow-xl" ariaLabel="Lihat Kalender Akademik">
+                Lihat Kalender Akademik &rarr;
+              </CTAButton>
+            </Container>
+          </section>
+        );
+
+        const FooterSection = ({ links }) => (
+          <footer className="bg-gray-900 text-white pt-16 pb-8" role="contentinfo">
+            <Container>
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 border-b border-gray-700 pb-10">
+                <div className="col-span-2 lg:col-span-2">
+                  <a href="#beranda" className="flex items-center space-x-2 text-2xl font-black text-white" aria-label="ISTN - Kembali ke Beranda">
+                    <svg viewBox="0 0 50 50" className="w-8 h-8 text-indigo-400">
+                      <rect x="0" y="0" width="50" height="50" fill="currentColor" rx="10" />
+                      <text x="25" y="35" fontSize="30" fill="white" textAnchor="middle" fontWeight="bold">T</text>
+                    </svg>
+                    <span>ISTN</span>
+                  </a>
+                  <p className="mt-4 text-gray-400 text-sm max-w-xs">Universitas yang Unggul dalam Pendidikan Teknik, Sains, dan Terapan.</p>
+                  <div className="flex space-x-4 mt-4">
+                    {/* Social Icons Placeholder (using simple text for demo) */}
+                    <a href="/facebook" aria-label="Facebook" className="text-gray-400 hover:text-indigo-400 text-xl">📘</a>
+                    <a href="/twitter" aria-label="Twitter" className="text-gray-400 hover:text-indigo-400 text-xl">🐦</a>
+                    <a href="/instagram" aria-label="Instagram" className="text-gray-400 hover:text-indigo-400 text-xl">📸</a>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold mb-4">Akses Cepat</h3>
+                  <ul className="space-y-3" role="list">
+                    {links.map((link, i) => (
+                      <li key={i}>
+                        <a href={link.href} className="text-gray-400 hover:text-white transition-colors text-sm">{link.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold mb-4">Program Studi</h3>
+                  <ul className="space-y-3 text-sm" role="list">
+                    {WEBSITE_DATA.programs.tabs.map((tab, i) => (
+                      <li key={i}>
+                        <a href="#program-studi" className="text-gray-400 hover:text-white transition-colors">{tab.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="col-span-2 md:col-span-1 lg:col-span-1">
+                  <h3 className="text-lg font-semibold mb-4">Kontak</h3>
+                  <address className="not-italic text-gray-400 text-sm space-y-2">
+                    <p>{WEBSITE_DATA.campusInfo.address.street}</p>
+                    <p>Telp: {WEBSITE_DATA.campusInfo.address.phone}</p>
+                    <p>Email: {WEBSITE_DATA.campusInfo.address.email}</p>
+                  </address>
+                </div>
+              </div>
+
+              <div className="mt-8 text-center text-gray-500 text-sm">
+                &copy; {new Date().getFullYear()} ISTN. Hak Cipta Dilindungi.
+              </div>
+              <div className="mt-2 text-center text-gray-600 text-xs">
+                Inspirasi: <a href="https://istn.ac.id" className="hover:text-gray-400" target="_blank" rel="noopener noreferrer">istn.ac.id</a> | Dibuat dengan Mengutamakan UX, Performance, dan WCAG 2.2 AA.
+              </div>
+            </Container>
+          </footer>
+        );
+
+
+        // --- MAIN APPLICATION COMPONENT ---
+
+        const UniversityWebsite = () => {
+          return (
+            <div className="min-h-screen antialiased">
+              <TopBar />
+              <Navbar links={WEBSITE_DATA.headerLinks} />
+
+              <Hero data={WEBSITE_DATA.hero} />
+
+              {/* Main Content Landmark for Skip-to-Content */}
+              <div id="main-content" tabIndex="-1">
+                <ProgramsSection data={WEBSITE_DATA} />
+                <NewsHighlights news={WEBSITE_DATA.news} />
+                <PartnersCollaboration data={WEBSITE_DATA} />
+                <AlumniHighlights data={WEBSITE_DATA} />
+                <MediaTeaser />
+                <CampusInfo data={WEBSITE_DATA} />
+                <AcademicCalendarCTA />
+              </div>
+
+              <FooterSection links={WEBSITE_DATA.footerLinks} />
+            </div>
+          );
+        };
+
+        // Render the component
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<UniversityWebsite />);
+
+    </script>
+</body>
+</html>
